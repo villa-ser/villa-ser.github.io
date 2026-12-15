@@ -56,3 +56,91 @@ function compartirPlataforma() {
         });
     }
 }
+
+// =========================================================
+// CARRUSEL DE CAPTURAS Y LIGHTBOX DE LA PLATAFORMA
+// =========================================================
+let pwaSlideActual = 0;
+
+document.addEventListener("DOMContentLoaded", () => {
+    const track = document.getElementById("pwaCarouselTrack");
+    const viewport = document.getElementById("pwaCarouselViewport");
+    const dotsContainer = document.getElementById("pwa-dots");
+    const slides = document.querySelectorAll(".pwa-slide");
+
+    if (!track || slides.length === 0) return;
+
+    // Generar indicadores (puntos) dinámicamente
+    slides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "pwa-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Ver captura ${idx + 1}`);
+        dot.addEventListener("click", () => irASlidePwa(idx));
+        dotsContainer.appendChild(dot);
+    });
+
+    // Abrir Lightbox al tocar la imagen
+    viewport.addEventListener("click", () => abrirLightboxPwa());
+
+    // Soporte táctil (Swipe en celulares)
+    let touchStartX = 0;
+    viewport.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    viewport.addEventListener("touchend", (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 40) {
+            moverSlidePwa(diff > 0 ? 1 : -1);
+        }
+    }, { passive: true });
+
+    // Cerrar Lightbox al tocar el fondo oscuro o presionar Escape
+    const modalLightbox = document.getElementById("modalLightboxPwa");
+    if (modalLightbox) {
+        modalLightbox.addEventListener("click", (e) => {
+            if (e.target === modalLightbox) cerrarLightboxPwa();
+        });
+    }
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") cerrarLightboxPwa();
+    });
+});
+
+function irASlidePwa(index) {
+    const track = document.getElementById("pwaCarouselTrack");
+    const slides = document.querySelectorAll(".pwa-slide");
+    const dots = document.querySelectorAll(".pwa-dot");
+    if (!track || slides.length === 0) return;
+
+    pwaSlideActual = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${pwaSlideActual * 100}%)`;
+
+    const slideActivo = slides[pwaSlideActual];
+    document.getElementById("pwa-slide-title").textContent = slideActivo.dataset.title;
+    document.getElementById("pwa-slide-desc").textContent = slideActivo.dataset.desc;
+    document.getElementById("pwa-slide-counter").textContent = `${pwaSlideActual + 1} / ${slides.length}`;
+
+    dots.forEach((d, i) => d.classList.toggle("active", i === pwaSlideActual));
+}
+
+function moverSlidePwa(delta) {
+    irASlidePwa(pwaSlideActual + delta);
+}
+
+function abrirLightboxPwa() {
+    const slides = document.querySelectorAll(".pwa-slide");
+    const modal = document.getElementById("modalLightboxPwa");
+    if (!slides[pwaSlideActual] || !modal) return;
+
+    const img = slides[pwaSlideActual].querySelector("img");
+    document.getElementById("lightbox-pwa-img").src = img.src;
+    document.getElementById("lightbox-pwa-titulo").textContent = slides[pwaSlideActual].dataset.title;
+    modal.classList.remove("oculto");
+}
+
+function cerrarLightboxPwa() {
+    const modal = document.getElementById("modalLightboxPwa");
+    if (modal) modal.classList.add("oculto");
+}
