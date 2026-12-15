@@ -127,63 +127,94 @@
                     Acceso directo a <strong>app.villaser.com.ar</strong>
                 </span>
             </div>
-
-                        <!-- GALERÍA INTERACTIVA DE CAPTURAS DE LA PWA -->
+            
+            <!-- GALERÍA INTERACTIVA MULTIDISPOSITIVO (MÓVIL / PC) -->
             <div class="corp-card gpu-accel fade-in-up" id="pwa-showcase-card">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                     <h2 class="corp-card-title" style="margin: 0;">
-                        <i class="fa-solid fa-mobile-screen-button corp-accent-color"></i> Vista Previa de la App
+                        <i class="fa-solid fa-display corp-accent-color"></i> Vista Previa de la App
                     </h2>
                     <span id="pwa-slide-counter" style="font-size: 0.75rem; font-weight: 700; color: var(--ngc-text-faded); background: var(--ngc-bg-input); padding: 4px 10px; border-radius: 20px; border: 1px solid var(--ngc-privacy-border);">
-                        1 / 7
+                        1 / 6
                     </span>
                 </div>
 
-                <!-- Marco tipo Smartphone + Carrusel -->
-                <div class="pwa-phone-frame">
+                <!-- Selector Segmentado Móvil / Escritorio PC -->
+                <div class="pwa-device-switch" role="tablist" aria-label="Seleccionar vista de dispositivo">
+                    <button type="button" class="pwa-switch-btn active" id="btnSwitchMovil" onclick="cambiarModoVistaPwa('movil')">
+                        <i class="fa-solid fa-mobile-screen-button"></i> Vista Móvil
+                    </button>
+                    <button type="button" class="pwa-switch-btn" id="btnSwitchPc" onclick="cambiarModoVistaPwa('pc')">
+                        <i class="fa-solid fa-desktop"></i> Vista PC (Planos)
+                    </button>
+                </div>
+
+                <!-- CONTENEDOR 1: MARCO SMARTPHONE (MÓVIL) -->
+                <div id="pwaFrameMovil" class="pwa-phone-frame">
                     <div class="pwa-phone-notch"></div>
-                    
-                    <div class="pwa-carousel-viewport" id="pwaCarouselViewport">
-                        <div class="pwa-carousel-track" id="pwaCarouselTrack">
+                    <div class="pwa-carousel-viewport" onclick="abrirLightboxPwa()">
+                        <div class="pwa-carousel-track" id="pwaTrackMovil">
                             
-                            <div class="pwa-slide" data-title="Panel Principal de Herramientas" data-desc="Acceso directo a cotizador, diseño técnico, cálculos normativos y gestión de clientes.">
+                            <div class="pwa-slide" data-mode="movil" data-title="Panel Principal de Herramientas" data-desc="Acceso directo a cotizador, diseño técnico, cálculos normativos y gestión de clientes.">
                                 <img src="../img/plataforma/01-panel.png" alt="Panel principal Plataforma Villaser" loading="lazy">
                             </div>
 
-                            <div class="pwa-slide" data-title="Presupuestos Profesionales" data-desc="Armá cotizaciones en segundos con tareas precargadas, materiales y exportación a PDF.">
+                            <div class="pwa-slide" data-mode="movil" data-title="Presupuestos Profesionales" data-desc="Armá cotizaciones en segundos con tareas precargadas, materiales y exportación a PDF.">
                                 <img src="../img/plataforma/02-presupuestos.png" alt="Módulo de presupuestos" loading="lazy">
                             </div>
 
-                            <div class="pwa-slide" data-title="Croquis Interactivo de Obra" data-desc="Dibujá los ambientes, ubicá bocas y tableros, y trazá canalizaciones. (Editor de Planos 2D disponible en PC).">
-                                <img src="../img/plataforma/03-croquis.png" alt="Croquis interactivo de ambientes" loading="lazy">
+                            <div class="pwa-slide" data-mode="movil" data-title="Croquis y Cómputo 2.5D" data-desc="Dibujá ambientes en obra y obtené al instante el listado automático de cañerías y cajas.">
+                                <img src="../img/plataforma/03-croquis.png" alt="Croquis interactivo con cómputo" loading="lazy">
                             </div>
 
-                            <div class="pwa-slide" data-title="Cómputo Automático de Materiales" data-desc="A partir del croquis 2.5D, la app calcula al instante metros de cañería, cajas y mecanismos.">
-                                <img src="../img/plataforma/04-planos.png" alt="Cómputo automático de materiales 2.5D" loading="lazy">
-                            </div>
-
-                            <div class="pwa-slide" data-title="Esquemas Unifilares" data-desc="Representación técnica de circuitos, calibres de térmicas, diferenciales y secciones de conductores.">
+                            <div class="pwa-slide" data-mode="movil" data-title="Esquemas Unifilares" data-desc="Representación técnica de circuitos, calibres de térmicas, diferenciales y secciones de cables.">
                                 <img src="../img/plataforma/05-unifilar.png" alt="Esquema unifilar normalizado" loading="lazy">
                             </div>
 
-                            <div class="pwa-slide" data-title="Diseño Topográfico de Tableros" data-desc="Organizá la distribución física sobre riel DIN antes de armar el tablero en taller u obra.">
+                            <div class="pwa-slide" data-mode="movil" data-title="Diseño Topográfico de Tableros" data-desc="Organizá la distribución física sobre riel DIN antes de armar el tablero en taller u obra.">
                                 <img src="../img/plataforma/06-topografico.png" alt="Diseño topográfico de tablero" loading="lazy">
                             </div>
 
-                            <div class="pwa-slide" data-title="Simulador Eléctrico IEC" data-desc="Verificá simultaneidad, corriente admisible, caída de tensión y protecciones en tiempo real.">
+                            <div class="pwa-slide" data-mode="movil" data-title="Simulador Eléctrico IEC" data-desc="Verificá simultaneidad, corriente admisible, caída de tensión y protecciones en tiempo real.">
                                 <img src="../img/plataforma/07-simulador-iec.png" alt="Simulador eléctrico bajo norma IEC" loading="lazy">
                             </div>
 
                         </div>
                     </div>
-
-                    <!-- Botón flotante para ampliar -->
                     <button type="button" class="pwa-zoom-btn" onclick="abrirLightboxPwa()" aria-label="Ampliar pantalla">
                         <i class="fa-solid fa-expand"></i> Ampliar
                     </button>
                 </div>
 
-                <!-- Pie dinámico de cada captura + Controles -->
+                <!-- CONTENEDOR 2: MARCO NAVEGADOR ESCRITORIO (PC) -->
+                <div id="pwaFramePc" class="pwa-desktop-frame oculto">
+                    <div class="pwa-browser-bar">
+                        <div class="pwa-browser-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="pwa-browser-url">
+                            <i class="fa-solid fa-lock" style="font-size: 0.6rem; color: var(--success-green);"></i> app.villaser.com.ar
+                        </div>
+                    </div>
+                    <div class="pwa-carousel-viewport pwa-desktop-viewport" onclick="abrirLightboxPwa()">
+                        <div class="pwa-carousel-track" id="pwaTrackPc">
+                            
+                            <div class="pwa-slide" data-mode="pc" data-title="Editor de Planos Eléctricos 2D (PC)" data-desc="Espacio de trabajo ampliado para trazar planos en planta con simbología normalizada y capas.">
+                                <img src="../img/plataforma/pc-01-planos.png" alt="Editor de planos eléctricos en PC" loading="lazy">
+                            </div>
+
+                            <div class="pwa-slide" data-mode="pc" data-title="Documentación Técnica en Pantalla Ancha" data-desc="Visualización cómoda de esquemas, tableros y exportación directa de planos listos para imprimir.">
+                                <img src="../img/plataforma/pc-02-esquemas.png" alt="Vista de escritorio Plataforma Villaser" loading="lazy">
+                            </div>
+
+                        </div>
+                    </div>
+                    <button type="button" class="pwa-zoom-btn" onclick="abrirLightboxPwa()" aria-label="Ampliar captura de PC">
+                        <i class="fa-solid fa-expand"></i> Pantalla completa
+                    </button>
+                </div>
+
+                <!-- Pie dinámico + Controles compartidos -->
                 <div style="margin-top: 14px; text-align: center;">
                     <h3 id="pwa-slide-title" style="font-size: 0.98rem; color: var(--ngc-text-main); margin: 0 0 4px 0;">
                         Panel Principal de Herramientas
@@ -207,6 +238,39 @@
             </div>
 
             <style>
+                /* Selector Segmentado Móvil / PC */
+                .pwa-device-switch {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 6px;
+                    background: var(--ngc-bg-input);
+                    border: 1px solid var(--ngc-privacy-border);
+                    border-radius: 10px;
+                    padding: 4px;
+                    margin-bottom: 16px;
+                }
+                .pwa-switch-btn {
+                    background: transparent;
+                    border: none;
+                    color: var(--ngc-text-faded);
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    padding: 8px 10px;
+                    border-radius: 7px;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 6px;
+                    transition: all 0.2s ease;
+                }
+                .pwa-switch-btn.active {
+                    background: var(--ngc-neon);
+                    color: #ffffff;
+                    box-shadow: 0 2px 8px rgba(35, 116, 225, 0.35);
+                }
+
+                /* Marco Smartphone */
                 .pwa-phone-frame {
                     position: relative;
                     width: 100%;
@@ -225,6 +289,52 @@
                     border-radius: 10px;
                     margin: 0 auto 8px auto;
                 }
+
+                /* Marco Navegador PC */
+                .pwa-desktop-frame {
+                    position: relative;
+                    width: 100%;
+                    background: #141517;
+                    border: 2px solid var(--ngc-privacy-border);
+                    border-radius: 14px;
+                    overflow: hidden;
+                    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+                }
+                .pwa-browser-bar {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    background: #1f2124;
+                    padding: 7px 12px;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                }
+                .pwa-browser-dots {
+                    display: flex;
+                    gap: 5px;
+                }
+                .pwa-browser-dots span {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background: #4a4d52;
+                }
+                .pwa-browser-dots span:nth-child(1) { background: #ff5f56; }
+                .pwa-browser-dots span:nth-child(2) { background: #ffbd2e; }
+                .pwa-browser-dots span:nth-child(3) { background: #27c93f; }
+                .pwa-browser-url {
+                    flex: 1;
+                    background: #141517;
+                    color: #a0a4ab;
+                    font-size: 0.7rem;
+                    padding: 3px 10px;
+                    border-radius: 6px;
+                    text-align: center;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+
+                /* Carrusel compartido */
                 .pwa-carousel-viewport {
                     width: 100%;
                     overflow: hidden;
@@ -232,8 +342,13 @@
                     background: #18191a;
                     cursor: zoom-in;
                 }
+                .pwa-desktop-viewport {
+                    border-radius: 0;
+                    aspect-ratio: 16 / 10;
+                }
                 .pwa-carousel-track {
                     display: flex;
+                    height: 100%;
                     transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
                     will-change: transform;
                 }
@@ -243,15 +358,16 @@
                 }
                 .pwa-slide img {
                     width: 100%;
-                    height: auto;
+                    height: 100%;
+                    object-fit: cover;
                     display: block;
                     user-select: none;
                     -webkit-user-drag: none;
                 }
                 .pwa-zoom-btn {
                     position: absolute;
-                    bottom: 18px;
-                    right: 16px;
+                    bottom: 14px;
+                    right: 12px;
                     background: rgba(24, 25, 26, 0.85);
                     color: #ffffff;
                     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -381,18 +497,19 @@
         </div>
     </main>
 
-        <!-- MODAL LIGHTBOX PARA AMPLIAR CAPTURAS -->
+        <!-- MODAL LIGHTBOX ADAPTABLE (MÓVIL / PC) -->
     <div id="modalLightboxPwa" class="modal-overlay oculto" style="flex-direction: column; gap: 12px; z-index: 10005;">
-        <div style="width: 100%; max-width: 460px; display: flex; justify-content: space-between; align-items: center;">
+        <div id="lightbox-pwa-header" style="width: 100%; max-width: 460px; display: flex; justify-content: space-between; align-items: center; transition: max-width 0.2s ease;">
             <span id="lightbox-pwa-titulo" style="color: #ffffff; font-weight: 700; font-size: 0.95rem;"></span>
             <button type="button" onclick="cerrarLightboxPwa()" class="corp-btn-icon" style="background: var(--error-red); color: #ffffff; border: none;" aria-label="Cerrar vista ampliada">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
-        <div style="max-width: 460px; max-height: 82vh; overflow-y: auto; border-radius: 14px; border: 1px solid rgba(255,255,255,0.15); background: #18191a;">
+        <div id="lightbox-pwa-box" style="width: 100%; max-width: 460px; max-height: 82vh; overflow-y: auto; border-radius: 14px; border: 1px solid rgba(255,255,255,0.15); background: #18191a; transition: max-width 0.2s ease;">
             <img id="lightbox-pwa-img" src="" alt="Vista ampliada" style="width: 100%; height: auto; display: block;">
         </div>
     </div>
+    
     
 
     <script src="../global.js" defer></script>
