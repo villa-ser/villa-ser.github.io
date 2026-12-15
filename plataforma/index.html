@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plataforma Villaser | Herramientas de Productividad para Electricistas</title>
+    <link rel="canonical" href="https://villaser.com.ar/plataforma/" />
+
+    <meta name="description" content="Accedé a Plataforma Villaser (app.villaser.com.ar): aplicación web progresiva para electricistas con presupuestos PDF, planos, unifilares, cálculo de potencia y gestión en la nube.">
+    <meta name="keywords" content="plataforma villaser, app para electricistas, presupuestos electricos pdf, planos electricos online, calculo potencia, esquema unifilar">
+    <meta name="author" content="Sergio Adrian Villagra">
+
+    <!-- Metadatos Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Plataforma Villaser | App de Productividad para Electricistas">
+    <meta property="og:description" content="Presupuestos en PDF, croquis con cómputo de materiales, planos, unifilares y simulador IEC en una sola PWA alojada en Firebase.">
+    <meta property="og:url" content="https://villaser.com.ar/plataforma/index.html">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:image" content="https://villaser.com.ar/img/perfil-logo.avif">
+    <meta property="og:image:secure_url" content="https://villaser.com.ar/img/perfil-logo.avif">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Plataforma Villaser | App de Productividad para Electricistas">
+    <meta name="twitter:description" content="Presupuestos en PDF, croquis con cómputo de materiales, planos, unifilares y simulador IEC en una sola PWA.">
+    <meta name="twitter:image" content="https://villaser.com.ar/img/perfil-logo.avif">
+
+    <link rel="icon" type="image/png" href="../img/perfil-logo.avif">
+
+    <!-- Ejecución inmediata del tema para evitar parpadeos -->
+    <script>
+    (function() {
+        const temaGuardado = localStorage.getItem('temaVillaser');
+        const prefiereClaro = window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (temaGuardado === 'light' || (!temaGuardado && prefiereClaro)) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+    })();
+    </script>
+
+    <!-- Librerías y Estilos Globales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <!-- BARRA SUPERIOR CORPORATIVA -->
+    <div class="corp-top-nav" style="position: fixed; top: 0; left: 0; right: 0; padding: 12px 15px; background: var(--bg-body); border-bottom: 1px solid var(--ngc-privacy-border); z-index: 990;">
+        <div style="display: flex; gap: 10px;">
+            <a href="../index.html" class="corp-btn-icon" aria-label="Volver al Inicio">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <button type="button" onclick="toggleTema()" class="corp-btn-icon" aria-label="Cambiar tema">
+                <i class="fa-solid fa-moon icono-tema-global"></i>
+            </button>
+        </div>
+
+        <div style="background: var(--ngc-glass); border-radius: 8px; padding: 5px 10px; display: flex; align-items: center; border: var(--ngc-border-glass);">
+            <img src="../img/logo.avif" alt="Villaser" style="height: 25px;" class="logo-oscuro">
+            <img src="../img/logoclaro.avif" alt="Villaser" style="height: 25px; display: none;" class="logo-claro">
+        </div>
+
+        <button type="button" onclick="toggleMenuApp()" class="corp-btn-icon primary-action" aria-label="Abrir Menú">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- MENÚ OVERLAY -->
+    <div id="app-menu-overlay" class="oculto" style="position: fixed; inset: 0; background: rgba(10, 10, 10, 0.88); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); z-index: 1000; display: flex; flex-direction: column; padding: 20px;">
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 25px; margin-top: 5px;">
+            <button type="button" onclick="toggleMenuApp()" class="corp-btn-icon" style="background: var(--error-red); color: white; border: none;" aria-label="Cerrar menú">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; overflow-y: auto; padding-bottom: 20px;">
+            <span style="color: var(--ngc-text-faded); font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Navegación Rápida</span>
+            
+            <a href="../index.html" class="corp-btn corp-btn-large" style="justify-content: flex-start;"><i class="fa-solid fa-house" style="width: 30px;"></i> Inicio</a>
+            <a href="../servicios/index.html" class="corp-btn corp-btn-large" style="justify-content: flex-start;"><i class="fa-solid fa-bolt" style="width: 30px; color: var(--ngc-neon);"></i> Servicios</a>
+            <a href="../buscadorinteligente/index.html" class="corp-btn corp-btn-large" style="justify-content: flex-start;"><i class="fa-solid fa-tags" style="width: 30px; color: var(--success-green);"></i> Ver Precios</a>
+            <a href="../calculadora/index.html" class="corp-btn corp-btn-large" style="justify-content: flex-start;"><i class="fa-solid fa-calculator" style="width: 30px; color: var(--ngc-warning);"></i> Calculadora</a>
+            <a href="../plataforma/index.html" class="corp-btn corp-btn-large primary-action" style="justify-content: flex-start;"><i class="fa-solid fa-layer-group" style="width: 30px;"></i> Plataforma Villaser</a>
+            <a href="../tips/index.html" class="corp-btn corp-btn-large" style="justify-content: flex-start;"><i class="fa-solid fa-lightbulb" style="width: 30px; color: var(--ngc-neon);"></i> Tip's de Seguridad</a>
+            <a href="../perfil/index.html" class="corp-btn corp-btn-large" style="justify-content: flex-start;"><i class="fa-solid fa-user-tie" style="width: 30px;"></i> Perfil y CV</a>
+            <a href="../historia/index.html" class="corp-btn corp-btn-large" style="justify-content: flex-start;"><i class="fa-solid fa-book-open" style="width: 30px;"></i> Historia Ley 10.281</a>
+            <a href="../webs/index.html" class="corp-btn corp-btn-large" style="justify-content: flex-start;"><i class="fa-solid fa-globe" style="width: 30px;"></i> Webs de Interés</a>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="layout-wrapper" style="padding-top: 78px;">
+        <div class="container">
+
+            <!-- TARJETA HERO DE LA PLATAFORMA -->
+            <div class="corp-card gpu-accel fade-in-up" style="text-align: center;">
+                <div style="width: 64px; height: 64px; border-radius: 16px; background: rgba(35, 116, 225, 0.14); color: var(--ngc-neon); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 14px auto;">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <h1 class="corp-card-title" style="justify-content: center; font-size: 1.45rem; margin-bottom: 6px;">
+                    Plataforma Villaser
+                </h1>
+                <p style="font-size: 0.85rem; color: var(--ngc-text-faded); margin-bottom: 12px; font-weight: 600;">
+                    Suite PWA de Productividad para Profesionales Electricistas
+                </p>
+
+                <span class="corp-status-badge" style="margin-bottom: 16px;">
+                    <i class="fa-solid fa-shield-halved"></i> Alojada en Firebase • Cuentas Verificadas
+                </span>
+
+                <p style="font-size: 0.9rem; color: var(--ngc-text-main); line-height: 1.55; margin-bottom: 20px;">
+                    Herramienta web progresiva desarrollada para agilizar el trabajo diario en obra y oficina: cotizá en minutos, diseñá esquemas normalizados y sincronizá tus proyectos de forma segura desde cualquier dispositivo.
+                </p>
+
+                <a href="https://app.villaser.com.ar" target="_blank" rel="noopener noreferrer" class="corp-btn corp-btn-large primary-action" style="font-size: 0.95rem; letter-spacing: 0.4px; margin-bottom: 10px;">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> INGRESAR A LA PLATAFORMA
+                </a>
+
+                <span style="display: block; font-size: 0.75rem; color: var(--ngc-text-faded);">
+                    Acceso directo a <strong>app.villaser.com.ar</strong>
+                </span>
+            </div>
+
+            <!-- SEGURIDAD Y ACCESO CLOUD -->
+            <div class="corp-card gpu-accel fade-in-up">
+                <h2 class="corp-card-title">
+                    <i class="fa-solid fa-cloud-arrow-up corp-accent-color"></i> Seguridad y Sincronización
+                </h2>
+                <p style="font-size: 0.86rem; color: var(--ngc-text-faded); line-height: 1.5; margin-bottom: 10px;">
+                    La plataforma opera sobre infraestructura <strong>Firebase</strong> con autenticación individual y verificación de correo electrónico, protegiendo los presupuestos, precios y datos de clientes de cada profesional.
+                </p>
+                <p style="font-size: 0.82rem; color: var(--ngc-text-main); margin: 0;">
+                    <i class="fa-solid fa-mobile-screen-button" style="color: var(--success-green); margin-right: 6px;"></i>
+                    <strong>Instalable como App (PWA):</strong> Podés agregarla a la pantalla de inicio de tu celular o PC y seguir consultando herramientas incluso sin señal en obra.
+                </p>
+            </div>
+
+            <!-- MÓDULOS INTEGRADOS -->
+            <div class="corp-card gpu-accel fade-in-up">
+                <h2 class="corp-card-title">
+                    <i class="fa-solid fa-toolbox corp-accent-color"></i> Módulos Incluidos
+                </h2>
+
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    
+                    <div style="background: var(--ngc-bg-input); border: 1px solid var(--ngc-privacy-border); border-radius: 10px; padding: 14px;">
+                        <h3 style="font-size: 0.95rem; color: var(--ngc-text-main); margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fa-solid fa-file-invoice-dollar" style="color: #e91e63;"></i> Presupuestos y Mano de Obra
+                        </h3>
+                        <p style="font-size: 0.82rem; color: var(--ngc-text-faded); margin: 0; line-height: 1.45;">
+                            Generación de presupuestos profesionales en PDF con tu logo, envío directo por WhatsApp y buscador actualizado de valores referenciales de mano de obra.
+                        </p>
+                    </div>
+
+                    <div style="background: var(--ngc-bg-input); border: 1px solid var(--ngc-privacy-border); border-radius: 10px; padding: 14px;">
+                        <h3 style="font-size: 0.95rem; color: var(--ngc-text-main); margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fa-solid fa-compass-drafting" style="color: var(--ngc-neon);"></i> Croquis, Planos y Esquemas
+                        </h3>
+                        <p style="font-size: 0.82rem; color: var(--ngc-text-faded); margin: 0; line-height: 1.45;">
+                            Croquis interactivo de ambientes con cómputo automático de materiales, trazado de planos en planta, esquemas unifilares normalizados y topográficos de tableros.
+                        </p>
+                    </div>
+
+                    <div style="background: var(--ngc-bg-input); border: 1px solid var(--ngc-privacy-border); border-radius: 10px; padding: 14px;">
+                        <h3 style="font-size: 0.95rem; color: var(--ngc-text-main); margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fa-solid fa-bolt" style="color: var(--ngc-warning);"></i> Potencia, Simulador IEC y Leyes
+                        </h3>
+                        <p style="font-size: 0.82rem; color: var(--ngc-text-faded); margin: 0; line-height: 1.45;">
+                            Cálculo de demanda máxima simultánea, simulador eléctrico bajo norma IEC con reporte A4 y calculadoras rápidas de Ley de Ohm, Watt y caída de tensión.
+                        </p>
+                    </div>
+
+                    <div style="background: var(--ngc-bg-input); border: 1px solid var(--ngc-privacy-border); border-radius: 10px; padding: 14px;">
+                        <h3 style="font-size: 0.95rem; color: var(--ngc-text-main); margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
+                            <i class="fa-solid fa-address-book" style="color: var(--success-green);"></i> Agenda CRM, Informes y Catálogos
+                        </h3>
+                        <p style="font-size: 0.82rem; color: var(--ngc-text-faded); margin: 0; line-height: 1.45;">
+                            Ficha de clientes con borradores en la nube, informes técnicos de relevamiento, directorio de proveedores y catálogos oficiales de fabricantes eléctricos.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CTA FINAL -->
+            <div class="corp-card gpu-accel fade-in-up" style="text-align: center;">
+                <h3 class="corp-card-title" style="justify-content: center; margin-bottom: 8px;">
+                    ¿Listo para optimizar tus obras?
+                </h3>
+                <p style="font-size: 0.84rem; color: var(--ngc-text-faded); margin-bottom: 16px;">
+                    Iniciá sesión con tu cuenta o registrate gratis en la aplicación web oficial.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="https://app.villaser.com.ar" target="_blank" rel="noopener noreferrer" class="corp-btn corp-btn-large success-btn">
+                        <i class="fa-solid fa-right-to-bracket"></i> Abrir app.villaser.com.ar
+                    </a>
+                    <button type="button" onclick="compartirPlataforma()" class="corp-btn corp-btn-large">
+                        <i class="fa-solid fa-share-nodes"></i> Compartir con un colega
+                    </button>
+                </div>
+            </div>
+
+            <!-- FOOTER CORPORATIVO -->
+            <div class="corp-card fade-in-up" style="margin-top: auto; margin-bottom: 15px; display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                <div style="display: flex; justify-content: center; gap: 15px; width: 100%;">
+                    <a href="mailto:contacto@villaser.com.ar" class="corp-btn-icon" aria-label="Enviar correo"><i class="far fa-envelope"></i></a>
+                    <a href="https://instagram.com/villaserelectricista" target="_blank" class="corp-btn-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=100087189438289" target="_blank" class="corp-btn-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <button type="button" onclick="compartirPlataforma()" class="corp-btn-icon" aria-label="Compartir página"><i class="fa-solid fa-share-nodes"></i></button>
+                    <a href="https://wa.me/543513559347?text=Hola%20Sergio,%20te%20consulto%20por%20la%20Plataforma%20Villaser" target="_blank" class="corp-btn-icon success" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--ngc-text-faded); text-align: center;">
+                    &copy; 2026 Villaser. Diseñado por <span style="color: var(--ngc-neon); font-weight: bold;">Sergio Villagra</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../global.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+  </html>
+  
