@@ -128,6 +128,163 @@
                 </span>
             </div>
 
+                        <!-- GALERÍA INTERACTIVA DE CAPTURAS DE LA PWA -->
+            <div class="corp-card gpu-accel fade-in-up" id="pwa-showcase-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <h2 class="corp-card-title" style="margin: 0;">
+                        <i class="fa-solid fa-mobile-screen-button corp-accent-color"></i> Vista Previa de la App
+                    </h2>
+                    <span id="pwa-slide-counter" style="font-size: 0.75rem; font-weight: 700; color: var(--ngc-text-faded); background: var(--ngc-bg-input); padding: 4px 10px; border-radius: 20px; border: 1px solid var(--ngc-privacy-border);">
+                        1 / 7
+                    </span>
+                </div>
+
+                <!-- Marco tipo Smartphone + Carrusel -->
+                <div class="pwa-phone-frame">
+                    <div class="pwa-phone-notch"></div>
+                    
+                    <div class="pwa-carousel-viewport" id="pwaCarouselViewport">
+                        <div class="pwa-carousel-track" id="pwaCarouselTrack">
+                            
+                            <div class="pwa-slide" data-title="Panel Principal de Herramientas" data-desc="Acceso directo a cotizador, diseño técnico, cálculos normativos y gestión de clientes.">
+                                <img src="../img/plataforma/01-panel.png" alt="Panel principal Plataforma Villaser" loading="lazy">
+                            </div>
+
+                            <div class="pwa-slide" data-title="Presupuestos Profesionales" data-desc="Armá cotizaciones en segundos con tareas precargadas, materiales y exportación a PDF.">
+                                <img src="../img/plataforma/02-presupuestos.png" alt="Módulo de presupuestos" loading="lazy">
+                            </div>
+
+                            <div class="pwa-slide" data-title="Croquis y Cómputo Automático" data-desc="Dibujá los ambientes de la obra y obtené al instante el listado de materiales necesarios.">
+                                <img src="../img/plataforma/03-croquis.png" alt="Croquis con cómputo de materiales" loading="lazy">
+                            </div>
+
+                            <div class="pwa-slide" data-title="Planos Eléctricos en Planta" data-desc="Editor 2D con simbología eléctrica normalizada, acotaciones y exportación lista para obra.">
+                                <img src="../img/plataforma/04-planos.png" alt="Editor de planos eléctricos" loading="lazy">
+                            </div>
+
+                            <div class="pwa-slide" data-title="Esquemas Unifilares" data-desc="Representación técnica de circuitos, calibres de térmicas, diferenciales y secciones de conductores.">
+                                <img src="../img/plataforma/05-unifilar.png" alt="Esquema unifilar normalizado" loading="lazy">
+                            </div>
+
+                            <div class="pwa-slide" data-title="Diseño Topográfico de Tableros" data-desc="Organizá la distribución física sobre riel DIN antes de armar el tablero en taller u obra.">
+                                <img src="../img/plataforma/06-topografico.png" alt="Diseño topográfico de tablero" loading="lazy">
+                            </div>
+
+                            <div class="pwa-slide" data-title="Simulador Eléctrico IEC" data-desc="Verificá simultaneidad, corriente admisible, caída de tensión y protecciones en tiempo real.">
+                                <img src="../img/plataforma/07-simulador-iec.png" alt="Simulador eléctrico bajo norma IEC" loading="lazy">
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Botón flotante para ampliar -->
+                    <button type="button" class="pwa-zoom-btn" onclick="abrirLightboxPwa()" aria-label="Ampliar pantalla">
+                        <i class="fa-solid fa-expand"></i> Ampliar
+                    </button>
+                </div>
+
+                <!-- Pie dinámico de cada captura + Controles -->
+                <div style="margin-top: 14px; text-align: center;">
+                    <h3 id="pwa-slide-title" style="font-size: 0.98rem; color: var(--ngc-text-main); margin: 0 0 4px 0;">
+                        Panel Principal de Herramientas
+                    </h3>
+                    <p id="pwa-slide-desc" style="font-size: 0.82rem; color: var(--ngc-text-faded); margin: 0 0 14px 0; line-height: 1.45; min-height: 38px;">
+                        Acceso directo a cotizador, diseño técnico, cálculos normativos y gestión de clientes.
+                    </p>
+
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                        <button type="button" class="corp-btn-icon" onclick="moverSlidePwa(-1)" aria-label="Captura anterior">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <div id="pwa-dots" style="display: flex; gap: 6px; justify-content: center; flex: 1;"></div>
+
+                        <button type="button" class="corp-btn-icon" onclick="moverSlidePwa(1)" aria-label="Captura siguiente">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                .pwa-phone-frame {
+                    position: relative;
+                    width: 100%;
+                    max-width: 280px;
+                    margin: 0 auto;
+                    background: #0f1011;
+                    border: 3px solid var(--ngc-privacy-border);
+                    border-radius: 26px;
+                    padding: 12px 8px 10px 8px;
+                    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+                }
+                .pwa-phone-notch {
+                    width: 64px;
+                    height: 5px;
+                    background: #2f3133;
+                    border-radius: 10px;
+                    margin: 0 auto 8px auto;
+                }
+                .pwa-carousel-viewport {
+                    width: 100%;
+                    overflow: hidden;
+                    border-radius: 16px;
+                    background: #18191a;
+                    cursor: zoom-in;
+                }
+                .pwa-carousel-track {
+                    display: flex;
+                    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+                    will-change: transform;
+                }
+                .pwa-slide {
+                    flex: 0 0 100%;
+                    width: 100%;
+                }
+                .pwa-slide img {
+                    width: 100%;
+                    height: auto;
+                    display: block;
+                    user-select: none;
+                    -webkit-user-drag: none;
+                }
+                .pwa-zoom-btn {
+                    position: absolute;
+                    bottom: 18px;
+                    right: 16px;
+                    background: rgba(24, 25, 26, 0.85);
+                    color: #ffffff;
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                    backdrop-filter: blur(6px);
+                    -webkit-backdrop-filter: blur(6px);
+                    font-size: 0.72rem;
+                    font-weight: 600;
+                    padding: 6px 10px;
+                    border-radius: 20px;
+                    cursor: pointer;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 5px;
+                    z-index: 5;
+                }
+                .pwa-dot {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background: var(--ngc-privacy-border);
+                    border: none;
+                    padding: 0;
+                    cursor: pointer;
+                    transition: all 0.25s ease;
+                }
+                .pwa-dot.active {
+                    width: 20px;
+                    border-radius: 6px;
+                    background: var(--ngc-neon);
+                }
+            </style>
+            
+            
             <!-- SEGURIDAD Y ACCESO CLOUD -->
             <div class="corp-card gpu-accel fade-in-up">
                 <h2 class="corp-card-title">
@@ -223,6 +380,20 @@
 
         </div>
     </main>
+
+        <!-- MODAL LIGHTBOX PARA AMPLIAR CAPTURAS -->
+    <div id="modalLightboxPwa" class="modal-overlay oculto" style="flex-direction: column; gap: 12px; z-index: 10005;">
+        <div style="width: 100%; max-width: 460px; display: flex; justify-content: space-between; align-items: center;">
+            <span id="lightbox-pwa-titulo" style="color: #ffffff; font-weight: 700; font-size: 0.95rem;"></span>
+            <button type="button" onclick="cerrarLightboxPwa()" class="corp-btn-icon" style="background: var(--error-red); color: #ffffff; border: none;" aria-label="Cerrar vista ampliada">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div style="max-width: 460px; max-height: 82vh; overflow-y: auto; border-radius: 14px; border: 1px solid rgba(255,255,255,0.15); background: #18191a;">
+            <img id="lightbox-pwa-img" src="" alt="Vista ampliada" style="width: 100%; height: auto; display: block;">
+        </div>
+    </div>
+    
 
     <script src="../global.js" defer></script>
     <script src="script.js" defer></script>
